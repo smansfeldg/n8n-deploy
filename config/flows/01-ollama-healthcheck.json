@@ -1,0 +1,90 @@
+{
+  "name": "Ollama Health Check",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [250, 300]
+    },
+    {
+      "parameters": {
+        "url": "http://ollama:11434/api/tags",
+        "options": {}
+      },
+      "id": "b2c3d4e5-f678-90ab-cdef-123456789abc",
+      "name": "Check Ollama Status",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [450, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "1",
+              "name": "status",
+              "value": "={{ $json.models ? 'OK' : 'ERROR' }}",
+              "type": "string"
+            },
+            {
+              "id": "2",
+              "name": "models_count",
+              "value": "={{ $json.models ? $json.models.length : 0 }}",
+              "type": "number"
+            },
+            {
+              "id": "3",
+              "name": "models",
+              "value": "={{ $json.models ? $json.models.map(m => m.name).join(', ') : 'None' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "c3d4e5f6-7890-abcd-ef12-3456789abcde",
+      "name": "Format Response",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.2,
+      "position": [650, 300]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "Check Ollama Status",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Ollama Status": {
+      "main": [
+        [
+          {
+            "node": "Format Response",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1",
+  "id": "1",
+  "meta": {
+    "instanceId": "n8n-ollama-healthcheck"
+  },
+  "tags": []
+}
