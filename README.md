@@ -36,6 +36,7 @@ Despliegue completo de **n8n** con **Ollama** (LLMs locales), **PostgreSQL** y *
 - **Docker Desktop** (v20.10+) - [Descargar](https://www.docker.com/products/docker-desktop)
 - **Docker Compose** (v2.0+) - Incluido en Docker Desktop
 - **PowerShell** 5.1+ - Incluido en Windows
+- **Bash** - Recomendado en Linux para usar los scripts `.sh`
 
 ### Hardware Recomendado
 - **CPU**: 4 cores (mínimo 2)
@@ -50,7 +51,7 @@ Despliegue completo de **n8n** con **Ollama** (LLMs locales), **PostgreSQL** y *
 ### 1. Clonar o Descargar el Proyecto
 
 ```powershell
-cd C:\Users\santi\Documents\Trabajo\mansfeld\n8n-deploy
+cd n8n-deploy
 ```
 
 ### 2. Configurar Variables de Entorno
@@ -74,6 +75,12 @@ N8N_ENCRYPTION_KEY=tu_clave_de_encriptacion_segura_minimo_32_chars
 .\scripts\setup.ps1
 ```
 
+En Linux:
+
+```bash
+bash ./scripts/setup.sh
+```
+
 O manualmente:
 
 ```powershell
@@ -87,10 +94,22 @@ New-Item -ItemType File -Force -Path logs\.gitkeep, backups\.gitkeep, config\flo
 docker-compose up -d
 ```
 
+En Linux:
+
+```bash
+docker compose up -d
+```
+
 ### 5. Verificar Estado
 
 ```powershell
 docker-compose ps
+```
+
+En Linux:
+
+```bash
+docker compose ps
 ```
 
 Deberías ver todos los servicios en estado `healthy`:
